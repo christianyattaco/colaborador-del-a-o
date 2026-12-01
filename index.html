@@ -29,7 +29,6 @@
   @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .contenedor{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 
-  /* ---------- Elementos comunes ---------- */
   .logo-img{height:clamp(40px,6vw,56px);max-width:200px;object-fit:contain;display:block}
   .chip{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;white-space:nowrap}
   .sobre{font-size:14px;font-weight:500;color:var(--oro);display:flex;align-items:center;gap:12px}
@@ -57,7 +56,7 @@
   .volver{background:none;border:0;padding:6px 0;color:var(--gris);font-size:14px;font-weight:500;text-align:left;width:max-content}
   .volver:hover{color:var(--azul)}
 
-  /* ---------- 1. Inicio ---------- */
+  /* inicio */
   .inicio{display:grid;grid-template-columns:1fr;min-height:100vh;min-height:100dvh}
   .hero{position:relative;overflow:hidden;color:#fff;background:var(--gradiente);padding:max(24px,env(safe-area-inset-top)) clamp(22px,5vw,64px) clamp(34px,5vw,64px);
     display:flex;flex-direction:column;gap:18px}
@@ -81,7 +80,7 @@
     .form-card{gap:16px}
   }
 
-  /* ---------- 2. Nominados ---------- */
+  /* nominados (lista) */
   .barra{background:#fff;border-bottom:1px solid var(--borde);padding:max(14px,env(safe-area-inset-top)) 0 18px;z-index:4}
   .cuerpo-hero{display:flex;flex-direction:column;gap:14px}
   .barra .contenedor{display:flex;flex-direction:column;gap:6px}
@@ -123,7 +122,7 @@
     .lista{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
   }
 
-  /* ---------- 3. Gracias ---------- */
+  /* cierre */
   .fondo-azul{background:var(--gradiente);align-items:center;justify-content:center;padding:24px 16px}
   .gracias{width:100%;max-width:520px;background:#fff;border-radius:24px;padding:clamp(30px,5vw,48px) clamp(22px,5vw,44px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5);
     display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
@@ -139,13 +138,13 @@
   .riel{height:6px;border-radius:99px;background:var(--borde);overflow:hidden}
   .riel i{display:block;height:100%;background:var(--azul-2);border-radius:99px;transition:width .9s ease-out}
 
-  /* ---------- 4. Ingreso admin ---------- */
+  /* admin */
   .acceso{width:100%;max-width:440px;background:#fff;border-radius:24px;padding:clamp(26px,5vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px}
   .acceso .logo-wrap{background:var(--azul);border-radius:14px;padding:16px;display:flex;justify-content:center;margin-bottom:6px}
   .acceso h1{font-size:26px;font-weight:600}
   .clave,.campo{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--borde-input);padding:0 14px;font-size:16px;background:#fff;color:var(--tinta)}
 
-  /* ---------- 5. Panel de administración ---------- */
+  /* panel */
   .res-cab{position:relative;color:#fff;background:var(--gradiente);padding-top:max(18px,env(safe-area-inset-top))}
   .res-cab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
   .res-cab .hero-top{margin-bottom:18px;flex-wrap:wrap}
@@ -218,7 +217,7 @@
 </head>
 <body>
 
-<!-- 1. Ingreso del DNI -->
+<!-- inicio (ingreso del dni) -->
 <section class="pantalla" id="p-inicio">
   <div class="inicio">
     <div class="hero">
@@ -246,7 +245,7 @@
   </div>
 </section>
 
-<!-- 2. Nominados del área -->
+<!-- nominados por area -->
 <section class="pantalla" id="p-nominados">
   <div class="barra">
     <div class="contenedor">
@@ -275,7 +274,7 @@
   </div>
 </section>
 
-<!-- 3. Gracias -->
+<!-- cierre -->
 <section class="pantalla fondo-azul" id="p-gracias">
   <div class="gracias">
     <div class="sello"><span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -291,7 +290,7 @@
   </div>
 </section>
 
-<!-- 4. Ingreso de administración -->
+<!-- inicio admin -->
 <section class="pantalla fondo-azul" id="p-clave">
   <form class="acceso" id="f-clave">
     <div class="logo-wrap"><img class="logo-img" src="https://lh3.googleusercontent.com/d/1Le4XlcpzYshyDBkJt1GbM8w5WuW35UAA" alt="Logo"></div>
@@ -306,7 +305,7 @@
   </form>
 </section>
 
-<!-- 5. Panel de administración -->
+<!-- panel admin -->
 <section class="pantalla" id="p-admin">
   <div class="res-cab">
     <div class="contenedor">
@@ -387,7 +386,7 @@ import { getFirestore, doc, getDoc, getDocs, collection, query, where, runTransa
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
   from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
-/* ================= Configuración de Firebase ================= */
+/* config firebase */
 const firebaseConfig = {
   apiKey: "AIzaSyAHXg1WFqyqs461VWGYuuSHshLJ926oeaA",
   authDomain: "colaborador-anio.firebaseapp.com",
@@ -396,13 +395,12 @@ const firebaseConfig = {
   messagingSenderId: "986797258764",
   appId: "1:986797258764:web:97450065ce6bed90ea1629"
 };
-/* ============================================================ */
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-/* ---------- Utilidades ---------- */
+/* apoyos */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iniciales = n => String(n).trim().split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
@@ -412,7 +410,6 @@ const slug = s => sinTildes(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const limpiarDni = x => { let d = String(x == null ? '' : x).replace(/\D/g, ''); if (d.length === 7) d = '0' + d; return d; };
 const verFecha = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
 
-// Convierte "URIBE ZAVALA FRANCISCO" en "Uribe Zavala Francisco" (si el texto ya viene con minúsculas, lo deja igual)
 const SIGLAS = new Set(['SSOMA', 'TIC', 'TI', 'CAD', 'PMO', 'SIG', 'GIS', 'BD', 'HRBP', 'RR.HH.', 'II', 'III', 'IV', 'PCP', 'SAC']);
 const MENORES = new Set(['de', 'del', 'la', 'las', 'los', 'y', 'e', 'o', 'a', 'al', 'en', 'para', 'por', 'con']);
 function bonito(texto, frase) {
@@ -445,7 +442,6 @@ function mensaje(e) {
   return (e && e.message) || 'Ocurrió un error. Inténtalo de nuevo.';
 }
 
-/* ---------- Configuración pública ---------- */
 async function leerConfig() {
   const s = await getDoc(doc(db, 'config', 'general'));
   const c = s.exists() ? s.data() : {};
@@ -456,7 +452,7 @@ async function leerConfig() {
   };
 }
 
-/* ---------- Flujo de votación ---------- */
+/* flujo de votación */
 let estado = { dni: '', area: '', areaId: '', elegido: null, nominados: [] };
 
 async function cargarInfo() {
@@ -533,7 +529,7 @@ $('b-votar').addEventListener('click', async () => {
   cargando($('b-votar'), true, 'Enviando…');
   const { dni, areaId, area } = estado;
   try {
-    // Todo en una transacción: marca el DNI, sube el contador del área y guarda el voto sin datos del votante
+    // marca votaciópn, sube contador
     const r = await runTransaction(db, async tx => {
       const pRef = doc(db, 'padron', dni), cRef = doc(db, 'conteo', areaId);
       const p = await tx.get(pRef), c = await tx.get(cRef);
@@ -567,7 +563,7 @@ $('b-votar').addEventListener('click', async () => {
   } finally { cargando($('b-votar'), false); }
 });
 
-/* ---------- Administración ---------- */
+/* admin */
 $('f-clave').addEventListener('submit', async ev => {
   ev.preventDefault();
   error('e-clave');
@@ -669,7 +665,7 @@ $('b-exportar').addEventListener('click', async function () {
   } catch (e) { error('e-res', mensaje(e)); } finally { cargando(this, false); }
 });
 
-/* ----- Carga de datos ----- */
+/* carga de datos */
 function leerFilas(texto, esTitulo) {
   const filas = texto.split(/\r?\n/).filter(l => l.trim()).map(l => {
     const sep = l.includes('\t') ? '\t' : (l.includes(';') ? ';' : ',');
@@ -679,7 +675,6 @@ function leerFilas(texto, esTitulo) {
   return filas;
 }
 
-// Escribe en tandas de 400 operaciones (Firestore permite hasta 500 por lote)
 async function enTandas(ops) {
   for (let i = 0; i < ops.length; i += 400) {
     const b = writeBatch(db);
@@ -763,7 +758,7 @@ function botonCarga(cual, fn, esTitulo) {
 botonCarga('padron', cargarPadron, f => !/\d{6,}/.test(f[0]));
 botonCarga('nominados', cargarNominados, f => /^[áa]rea$/i.test(f[0]));
 
-/* ----- Configuración ----- */
+/* config*/
 async function cargarConfig() {
   try {
     const s = await getDoc(doc(db, 'config', 'general'));
@@ -813,7 +808,7 @@ $('b-reiniciar').addEventListener('click', async function () {
   } catch (e) { error('e-reiniciar', mensaje(e)); } finally { cargando(b, false); }
 });
 
-/* ---------- Arranque ---------- */
+/* arranque */
 function esAdmin() { return location.hash === '#admin' || /[?&]vista=(admin|resultados)/.test(location.search); }
 let sesion = undefined;
 onAuthStateChanged(auth, u => { const antes = sesion; sesion = u; if (antes === undefined) arrancar(); });
