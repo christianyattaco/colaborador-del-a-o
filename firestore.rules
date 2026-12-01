@@ -38,7 +38,7 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/padron/$(d)).data.usado == true;
     }
 
-    // Configuración y nominados: todos pueden leer; solo el administrador escribe
+    // configuración del admin
     match /config/{id} {
       allow read: if true;
       allow write: if esAdmin();
@@ -48,8 +48,7 @@ service cloud.firestore {
       allow write: if esAdmin();
     }
 
-    // Padrón: se consulta un DNI a la vez (no se puede listar).
-    // Al votar solo puede pasar "usado" de false a true, junto con un voto válido.
+    // se consulta uno por uno y necesita que el voto sea valido para guardarse como "usado"
     match /padron/{dni} {
       allow get: if true;
       allow list, create, delete: if esAdmin();
@@ -62,7 +61,7 @@ service cloud.firestore {
       );
     }
 
-    // Contador de votos por área: al votar sube exactamente 1
+    // contador de votos (aqui solo aumenta de 1 en 1)
     match /conteo/{a} {
       allow read: if true;
       allow create, delete: if esAdmin();
@@ -73,14 +72,13 @@ service cloud.firestore {
       );
     }
 
-    // Sello: guarda solo el último DNI que votó en cada área, para que las reglas comprueben el voto.
-    // Nadie lo puede leer desde la app y se sobrescribe con cada voto.
+    // el sello guarda el ultimo voto
     match /sello/{a} {
       allow read, delete: if esAdmin();
       allow create, update: if request.resource.data.keys().hasOnly(['dni']) && hayVotoNuevo(a);
     }
 
-    // Votos: no llevan DNI ni nombre del votante. Solo el administrador los lee.
+    // todos los votos son anonimos, solo admin puede leerlo
     match /votos/{id} {
       allow read, delete: if esAdmin();
       allow create: if votoValido(id, request.resource.data);
